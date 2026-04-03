@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司内部论坛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background: #1890ff;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #1890ff;
+            margin-bottom: 1rem;
+        }
+        
+        .post-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .post-item:last-child {
+            border-bottom: none;
+        }
+        
+        .post-title {
+            font-size: 1.1rem;
+            color: #333;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .post-title:hover {
+            color: #1890ff;
+        }
+        
+        .post-meta {
+            font-size: 0.875rem;
+            color: #999;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: #1890ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #40a9ff;
+        }
+        
+        .btn-primary {
+            background: #52c41a;
+        }
+        
+        .btn-primary:hover {
+            background: #73d13d;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1890ff;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+        }
+        
+        .tag-technical {
+            background: #e6f7ff;
+            color: #1890ff;
+        }
+        
+        .tag-life {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .tag-pinned {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+        
+        .tag-essence {
+            background: #fff0f6;
+            color: #eb2f96;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🏢 公司内部论坛</h1>
+        <nav class="nav-links">
+            <a href="/">首页</a>
+            <a href="/posts/technical">技术讨论</a>
+            <a href="/posts/life">生活分享</a>
+            <a href="/docs">API 文档</a>
+            <a href="#" id="loginBtn">登录</a>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <!-- 统计卡片 -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalPosts">0</div>
+                <div class="stat-label">总帖子数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayPosts">0</div>
+                <div class="stat-label">今日发帖</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeUsers">0</div>
+                <div class="stat-label">活跃用户</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="onlineUsers">0</div>
+                <div class="stat-label">在线用户</div>
+            </div>
+        </div>
+        
+        <!-- 快速操作 -->
+        <div class="card">
+            <h2>🚀 快速开始</h2>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <a href="#" class="btn btn-primary" onclick="alert('请先登录')">📝 发布帖子</a>
+                <a href="#" class="btn" onclick="alert('请先登录')">💬 我的回复</a>
+                <a href="/docs" class="btn">📖 API 文档</a>
+            </div>
+        </div>
+        
+        <!-- 最新帖子 -->
+        <div class="card">
+            <h2>📌 最新帖子</h2>
+            <div id="postList">
+                <div class="post-item">
+                    <a href="#" class="post-title">欢迎使用公司内部论坛系统！</a>
+                    <div class="post-meta">
+                        <span class="tag tag-pinned">置顶</span>
+                        <span class="tag tag-essence">精华</span>
+                        <span>管理员</span>
+                        <span>2025-11-20</span>
+                        <span>👁️ 1234</span>
+                        <span>💬 56</span>
+                        <span>❤️ 89</span>
+                    </div>
+                </div>
+                <div class="post-item">
+                    <a href="#" class="post-title">如何快速上手本论坛系统？</a>
+                    <div class="post-meta">
+                        <span class="tag tag-technical">技术</span>
+                        <span>张三</span>
+                        <span>2025-11-20</span>
+                        <span>👁️ 567</span>
+                        <span>💬 23</span>
+                        <span>❤️ 45</span>
+                    </div>
+                </div>
+                <div class="post-item">
+                    <a href="#" class="post-title">周五下午茶活动报名</a>
+                    <div class="post-meta">
+                        <span class="tag tag-life">生活</span>
+                        <span>李四</span>
+                        <span>2025-11-19</span>
+                        <span>👁️ 890</span>
+                        <span>💬 67</span>
+                        <span>❤️ 123</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 热门分类 -->
+        <div class="card">
+            <h2>📂 热门分类</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+                <span class="tag tag-technical" style="font-size: 0.875rem; padding: 0.5rem 1rem;">💻 技术交流</span>
+                <span class="tag tag-life" style="font-size: 0.875rem; padding: 0.5rem 1rem;">☕ 生活分享</span>
+                <span class="tag" style="background: #f0f0f0; color: #666; font-size: 0.875rem; padding: 0.5rem 1rem;">📢 公告通知</span>
+                <span class="tag" style="background: #f0f0f0; color: #666; font-size: 0.875rem; padding: 0.5rem 1rem;">❓ 问答求助</span>
+                <span class="tag" style="background: #f0f0f0; color: #666; font-size: 0.875rem; padding: 0.5rem 1rem;">🎉 活动聚会</span>
+                <span class="tag" style="background: #f0f0f0; color: #666; font-size: 0.875rem; padding: 0.5rem 1rem;">📚 学习资源</span>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 公司内部论坛系统 | Version 1.0.0</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="/docs" style="color: #999; margin: 0 0.5rem;">API 文档</a> |
+            <a href="/health" style="color: #999; margin: 0 0.5rem;">健康检查</a> |
+            <a href="#" style="color: #999; margin: 0 0.5rem;">联系我们</a>
+        </p>
+    </footer>
+    
+    <script>
+        // 模拟数据加载
+        document.addEventListener('DOMContentLoaded', function() {
+            // 更新统计数据
+            document.getElementById('totalPosts').textContent = '1,234';
+            document.getElementById('todayPosts').textContent = '56';
+            document.getElementById('activeUsers').textContent = '892';
+            document.getElementById('onlineUsers').textContent = '127';
+            
+            // 从 API 加载真实数据（示例）
+            fetch('/api/v1/posts?page=1&page_size=10')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200 && data.data.items) {
+                        renderPostList(data.data.items);
+                    }
+                })
+                .catch(err => console.log('加载帖子列表失败:', err));
+        });
+        
+        function renderPostList(posts) {
+            const container = document.getElementById('postList');
+            if (!posts || posts.length === 0) return;
+            
+            container.innerHTML = posts.map(post => `
+                <div class="post-item">
+                    <a href="/post/${post.post_id}" class="post-title">${escapeHtml(post.title)}</a>
+                    <div class="post-meta">
+                        ${post.is_pinned ? '<span class="tag tag-pinned">置顶</span>' : ''}
+                        ${post.is_essence ? '<span class="tag tag-essence">精华</span>' : ''}
+                        <span>${post.author_name || '匿名用户'}</span>
+                        <span>${formatDate(post.created_at)}</span>
+                        <span>👁️ ${post.view_count}</span>
+                        <span>💬 ${post.comment_count}</span>
+                        <span>❤️ ${post.like_count}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('zh-CN');
+        }
+    </script>
+</body>
+</html>
